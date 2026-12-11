@@ -1,0 +1,22 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: cited-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cited
+      POSTGRES_PASSWORD: cited
+      POSTGRES_DB: cited
+    ports:
+      - '5544:5432'
+    volumes:
+      - cited-db:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cited -d cited']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cited-db:

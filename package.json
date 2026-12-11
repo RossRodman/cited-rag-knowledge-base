@@ -1,0 +1,14 @@
+{
+  "name": "cited",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cited: a multi-tenant RAG knowledge base that answers only from your documents, with verified citations.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "build": "npm ci --prefix backend --include=dev && npm ci --prefix client --include=dev && npm run build --prefix backend && npm run build --prefix client"
+  }
+}
