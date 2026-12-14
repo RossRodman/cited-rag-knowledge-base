@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { env, isProd } from './config/env';
+import { ingestionQueue } from './ingestion/queue';
 import { errorHandler, notFound } from './middlewares/errorHandler';
 import { sequelize } from './models';
 import { router } from './routes';
@@ -30,6 +31,12 @@ async function start() {
   app.listen(env.PORT, () => {
     console.log(`🚀 API running on port ${env.PORT}`);
   });
+
+  const resumed = await ingestionQueue.resume();
+
+  if (resumed > 0) {
+    console.log(`Resumed ingestion for ${resumed} document(s)`);
+  }
 }
 
 if (require.main === module) {

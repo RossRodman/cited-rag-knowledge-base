@@ -35,10 +35,12 @@ async function request<T>(
   path: string,
   { body, headers, params, ...init }: RequestOptions = {},
 ): Promise<T> {
+  const isForm = body instanceof FormData;
   const response = await fetch(buildUrl(path, params), {
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...headers },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    // FormData sets its own multipart boundary header.
+    headers: isForm ? headers : { 'Content-Type': 'application/json', ...headers },
+    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     ...init,
   });
 
@@ -60,6 +62,7 @@ async function request<T>(
 export const apiClient = {
   get: <T>(path: string, params?: QueryParams) => request<T>(path, { params }),
   post: <T>(path: string, body?: unknown) => request<T>(path, { method: 'POST', body }),
+  upload: <T>(path: string, form: FormData) => request<T>(path, { method: 'POST', body: form }),
   put: <T>(path: string, body?: unknown) => request<T>(path, { method: 'PUT', body }),
   patch: <T>(path: string, body?: unknown) => request<T>(path, { method: 'PATCH', body }),
   delete: <T>(path: string) => request<T>(path, { method: 'DELETE' }),

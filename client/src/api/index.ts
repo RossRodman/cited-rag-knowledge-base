@@ -6,6 +6,12 @@ export * from './types';
 
 export * from './queries/auth/useSession';
 export * from './queries/organization/useMembers';
+export * from './queries/documents/useDocuments';
+export * from './queries/documents/useDocument';
+export * from './queries/documents/useLibraryStats';
 
 export * from './mutations/auth/useLogin';
 export * from './mutations/auth/useLogout';
+export * from './mutations/documents/useUploadDocuments';
+export * from './mutations/documents/useDeleteDocument';
+export * from './mutations/documents/useRetryDocument';

@@ -1,9 +1,13 @@
 'use client';
 
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/Badge';
 import { Avatar } from '@/components/ui/Avatar';
 import { Panel } from '@/components/ui/Panel';
-import { useMembers, useSession } from '@/api';
+import { useLibraryStats, useMembers, useSession } from '@/api';
+import { Links } from '@/config/paths';
+import { LibraryStatsStrip } from '@/features/documents/components/LibraryStatsStrip';
 import { displayName } from '@/lib/displayName';
 
 const PRINCIPLES = [
@@ -41,6 +45,7 @@ function greeting(date: Date) {
 export function OverviewPage() {
   const { data: session } = useSession();
   const members = useMembers();
+  const libraryStats = useLibraryStats();
 
   if (!session) {
     return null;
@@ -85,6 +90,25 @@ export function OverviewPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="library" className="animate-rise [animation-delay:120ms]">
+        <div className="mb-4 flex items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Library</p>
+            <h2 id="library" className="mt-0.5 font-serif text-2xl tracking-tight">
+              What Cited can read
+            </h2>
+          </div>
+          <Link
+            href={Links.documents.index}
+            className="group inline-flex items-center gap-1.5 text-sm text-accent"
+          >
+            Open library
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        <LibraryStatsStrip stats={libraryStats.data} />
       </section>
 
       <div className="grid animate-rise gap-8 [animation-delay:160ms] lg:grid-cols-[1.6fr_1fr]">

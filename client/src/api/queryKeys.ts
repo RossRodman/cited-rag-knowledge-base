@@ -1,3 +1,5 @@
+import type { DocumentsListParams } from './types';
+
 export const queryKeys = {
   auth: {
     all: ['auth'] as const,
@@ -6,5 +8,11 @@ export const queryKeys = {
   organization: {
     all: ['organization'] as const,
     members: () => ['organization', 'members'] as const,
+  },
+  documents: {
+    all: ['documents'] as const,
+    list: (params: DocumentsListParams) => ['documents', 'list', params] as const,
+    stats: () => ['documents', 'stats'] as const,
+    detail: (documentId: string) => ['documents', 'detail', documentId] as const,
   },
 };

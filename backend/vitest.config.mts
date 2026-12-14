@@ -7,6 +7,9 @@ const testEnv = {
   NODE_ENV: 'test',
   DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'postgres://cited:cited@localhost:5544/cited_test',
   JWT_SECRET: 'test-secret-that-is-at-least-32-characters-long',
+  // Deterministic bag-of-words vectors: no model download, stable results.
+  EMBEDDINGS_PROVIDER: 'fake',
+  MAX_UPLOAD_MB: '2',
 };
 
 Object.assign(process.env, testEnv);

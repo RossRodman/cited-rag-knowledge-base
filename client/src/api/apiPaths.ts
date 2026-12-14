@@ -7,4 +7,13 @@ export const apiPaths = {
   organization: {
     members: () => '/organization/members',
   },
+  documents: {
+    list: () => '/documents',
+    upload: () => '/documents',
+    stats: () => '/documents/stats',
+    get: (documentId: string) => `/documents/${documentId}`,
+    file: (documentId: string) => `/documents/${documentId}/file`,
+    retry: (documentId: string) => `/documents/${documentId}/retry`,
+    remove: (documentId: string) => `/documents/${documentId}`,
+  },
 };
