@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { sequelize } from '../models';
 import { authRouter } from './auth.routes';
+import { documentsRouter } from './documents.routes';
 import { organizationRouter } from './organization.routes';
 
 export const router = Router();
@@ -16,3 +17,4 @@ router.get('/health', async (_req, res) => {
 
 router.use('/auth', authRouter);
 router.use('/organization', organizationRouter);
+router.use('/documents', documentsRouter);

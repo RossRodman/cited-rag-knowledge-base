@@ -15,3 +15,13 @@ export const Paths = {
 } as const;
 
 export const Links = getLinksFromPaths(Paths);
+
+export function documentHref(documentId: string, passageId?: string) {
+  const href = `${Links.documents.index}/${documentId}`;
+
+  return passageId ? `${href}?passage=${passageId}#passage-${passageId}` : href;
+}
+
+export function documentFileHref(documentId: string) {
+  return `/api/documents/${documentId}/file`;
+}

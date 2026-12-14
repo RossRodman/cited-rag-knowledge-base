@@ -19,7 +19,7 @@ interface NavItem {
 const NAV: NavItem[] = [
   { href: Links.index, label: 'Overview' },
   { href: Links.chat.index, label: 'Ask', soon: true },
-  { href: Links.documents.index, label: 'Documents', soon: true },
+  { href: Links.documents.index, label: 'Documents' },
   { href: Links.quality.index, label: 'Search quality', soon: true },
 ];
 
